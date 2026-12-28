@@ -1,0 +1,30 @@
+const express = require('express')
+const helmet = require('helmet')
+const app = express()
+const cors = require('cors')
+
+const requestRouter = require('./routes/requestRoutes')
+const userRouter = require('./routes/userRoutes')
+const bookRouter = require('./routes/bookRoutes')
+const borrowingRouter = require('./routes/borrowingRoutes')
+const wishlistRouter = require('./routes/wishlistRoutes')
+const reviewRouter = require('./routes/reviewRoutes')
+const reportRouter = require('./routes/reportRoutes')
+const adminRouter = require('./routes/adminRoutes')
+const paymentRouter = require('./routes/paymentRoutes')
+
+app.use(express.json())
+app.use(cors())
+app.use(helmet())
+
+app.use('/api/v1',userRouter)
+app.use('/api/v1/books',bookRouter)
+app.use('/api/v1/requests',requestRouter)
+app.use('/api/v1/borrowings',borrowingRouter)
+app.use('/api/v1/wishlist',wishlistRouter)
+app.use('/api/v1/reviews',reviewRouter)
+app.use('/api/v1/reports',reportRouter)
+app.use('/api/v1/admin',adminRouter)
+app.use('/api/v1/payments',paymentRouter)
+
+module.exports = app ;

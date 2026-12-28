@@ -1,0 +1,584 @@
+1.  Decide the No. of Roles
+
+    User
+    Admin
+
+    A single registered User can perform both activities:
+
+    a.  Lender
+    b.  Borrower
+
+2.  Decide the Routes for Each User
+
+    Public Routes
+
+         /
+             -----> Home page introducing Readhabitant.
+
+         /login
+             -----> Existing user login.
+
+         /register
+             -----> Create a new user account.
+
+         /books
+             -----> Display all available books.
+
+         /books/:id
+             -----> Display complete details of a particular book.
+
+         /about
+             -----> Explain the Readhabitant platform.
+
+         /contact
+             -----> Provide contact and support information.
+
+    Authentication and Verification Routes
+
+         /verify-email
+             -----> Verify the user's email using OTP.
+
+         /verify-phone
+             -----> Verify the user's mobile number using OTP.
+
+         /verify-identity
+             -----> Optional third-party government ID verification for high-value books.
+
+         /forgot-password
+             -----> Request a password reset.
+
+         /reset-password
+             -----> Set a new password.
+
+    Authenticated User Routes
+
+         /dashboard
+             -----> Show the user's lending and borrowing activity.
+
+         /profile
+             -----> Display the user's profile, verification badges and trust score.
+
+         /profile/edit
+             -----> Update personal profile details.
+
+         /my-books
+             -----> Display all books listed by the logged-in user.
+
+         /add-book
+             -----> Add a new book for lending.
+
+         /books/:id/edit
+             -----> Edit a book listing owned by the logged-in user.
+
+         /my-requests
+             -----> Display borrowing requests sent by the user.
+
+         /borrow-requests
+             -----> Display borrowing requests received for the user's books.
+
+         /my-borrowings
+             -----> Display books currently borrowed by the user.
+
+         /history
+             -----> Display completed lending and borrowing transactions.
+
+         /notifications
+             -----> Display borrowing, return, payment and deposit notifications.
+
+         /wishlist
+             -----> Save books to view or request later.
+
+         /settings
+             -----> Manage account preferences.
+
+         /help
+             -----> Display help and frequently asked questions.
+
+         /report/:id
+             -----> Report a missing or damaged book or another borrowing issue.
+
+3.  Deciding the Methods for Each Route
+
+    Authentication Routes
+
+         /api/auth/register
+             ---> POST
+             ----> Create a user account and store user data in the Users collection.
+
+         /api/auth/login
+             ---> POST
+             ----> Validate user credentials and issue an authentication token.
+
+         /api/auth/verify-email
+             ---> POST
+             ----> Verify the email OTP.
+
+         /api/auth/verify-phone
+             ---> POST
+             ----> Verify the mobile OTP.
+
+         /api/auth/forgot-password
+             ---> POST
+             ----> Start the password reset process.
+
+         /api/auth/reset-password
+             ---> POST
+             ----> Update the user's password.
+
+         /api/auth/logout
+             ---> POST
+             ----> Log out the user and clear the authentication session/token as applicable.
+
+    Book Routes
+
+         /api/books
+             ---> GET
+             ----> Display available books.
+
+         /api/books/:id // by name
+             ---> GET
+             ----> Get details of a particular book.
+
+         /api/books
+             ---> POST
+             ----> Add a new book listing.
+
+         /api/books/:id
+             ---> PUT
+             ----> Update a book listing owned by the logged-in user.
+
+         /api/books/:id
+             ---> DELETE
+             ----> Delete an eligible book listing owned by the logged-in user.
+
+         /api/books/search
+             ---> GET
+             ----> Search books by title, author or keyword.
+
+         /api/books/category/:category
+             ---> GET
+             ----> Display books belonging to a selected category.
+
+         /api/users/my-books
+             ---> GET
+             ----> Display books listed by the logged-in user.
+
+    Borrow Request Routes
+
+         /api/requests
+             ---> POST
+             ----> Send a borrowing request for a book.
+
+         /api/requests/sent
+             ---> GET
+             ----> Display borrowing requests sent by the logged-in user.
+
+         /api/requests/received
+             ---> GET
+             ----> Display requests received for books owned by the logged-in user.
+
+         /api/requests/:id
+             ---> GET
+             ----> Display details of a particular borrowing request.
+
+         /api/requests/:id/approve
+             ---> PATCH
+             ----> Approve a request for a book owned by the logged-in user.
+
+         /api/requests/:id/reject
+             ---> PATCH
+             ----> Reject a request for a book owned by the logged-in user.
+
+         /api/requests/:id/cancel
+             ---> PATCH
+             ----> Cancel an eligible request sent by the logged-in user.
+
+    Borrowing and Return Routes
+
+         /api/borrowings
+             ---> GET
+             ----> Display the logged-in user's active borrowings and/or lending records.
+
+         /api/borrowings/:id
+             ---> GET
+             ----> Display details of a particular borrowing.
+
+         /api/borrowings/:id/handover
+             ---> POST
+             ----> Confirm book handover using OTP.
+
+         /api/borrowings/:id/return
+             ---> POST
+             ----> Initiate the book return process.
+
+         /api/borrowings/:id/confirm-return
+             ---> PATCH
+             ----> Allow the lender to confirm the returned book and its condition.
+
+         /api/borrowings/history
+             ---> GET
+             ----> Display completed borrowing and lending history.
+
+    Payment and Deposit Routes
+
+         /api/payments/create
+             ---> POST
+             ----> Initiate rental fee or security deposit payment.
+
+         /api/payments/verify
+             ---> POST
+             ----> Verify payment status with the payment provider.
+
+         /api/payments/refund
+             ---> POST
+             ----> Initiate an eligible security deposit refund.
+
+         /api/payments/webhook
+             ---> POST
+             ----> Receive and validate payment provider updates.
+
+         /api/transactions
+             ---> GET
+             ----> Display the logged-in user's payment and deposit transaction records.
+
+    Profile and Trust Score Routes
+
+         /api/profile
+             ---> GET
+             ----> Display the logged-in user's profile.
+
+         /api/profile
+             ---> PUT
+             ----> Update the logged-in user's profile.
+
+         /api/profile/trust-score
+             ---> GET
+             ----> Display the user's borrower trust score.
+
+         /api/profile/verification
+             ---> GET
+             ----> Display email, mobile and optional identity verification status.
+
+    Wishlist Routes
+
+         /api/wishlist
+             ---> GET
+             ----> Display the logged-in user's wishlist.
+
+         /api/wishlist/:bookId
+             ---> POST
+             ----> Add a book to the wishlist.
+
+         /api/wishlist/:bookId
+             ---> DELETE
+             ----> Remove a book from the wishlist.
+
+    Notification Routes
+
+         /api/notifications
+             ---> GET
+             ----> Display notifications for the logged-in user.
+
+         /api/notifications/:id
+             ---> PATCH
+             ----> Mark a notification as read.
+
+         /api/notifications/read-all
+             ---> PATCH
+             ----> Mark all notifications as read.
+
+    Review Routes
+
+         /api/reviews
+             ---> POST
+             ----> Submit a review after an eligible borrowing transaction.
+
+         /api/reviews/user/:userId
+             ---> GET
+             ----> Display reviews for a user.
+
+    Report Routes
+
+         /api/reports
+             ---> POST
+             ----> Submit a report about a missing book, damaged book or borrowing issue.
+
+         /api/reports/:id
+             ---> GET
+             ----> Display a report submitted by the logged-in user.
+
+         /api/reports/:id
+             ---> PATCH
+             ----> Allow the reporting user to add permitted follow-up information.
+
+    Admin Routes
+
+         /api/admin/reports
+             ---> GET
+             ----> Display all reports for review and dispute resolution.
+
+         /api/admin/reports/:id
+             ---> PATCH
+             ----> Update the status of a report after review.
+
+         /api/admin/users
+             ---> GET
+             ----> Display all registered users for monitoring and support.
+
+4.  Deciding Security
+
+    .  For Register and Login routes, use JWT Authentication.
+
+    .  For protected routes, validate the JWT token before allowing
+        access.
+
+    .  A user can update or delete only their own book listings.
+
+    .  A user can approve or reject requests only for books they own.
+
+    .  A user can view and manage only their own private requests,
+        borrowings, transactions, wishlist and notifications.
+
+    .  Email OTP verification is compulsory for every user.
+
+    .  Mobile number OTP verification is compulsory for every user.
+
+    . Only users who have completed email and mobile verification can
+       request books.
+
+    . For high-value books, optional government ID verification may be
+        required through a suitable third-party verification provider.
+
+    . Do not store raw government ID documents in MongoDB.
+
+    . Validate payment status and refunds through the payment gateway.
+        Do not treat a payment as successful based only on a frontend
+        response.
+
+    . Validate payment webhook signatures.
+
+    . Apply input validation, error handling and rate limiting to
+        sensitive routes such as login and OTP verification.
+
+    . Confirm book handover using OTP and record the book’s condition.
+
+    . Only the lender can confirm the returned book and its condition.
+
+    . A security deposit is not a guarantee against theft. Missing or
+        damaged books must be handled through the reporting and dispute
+        process.
+
+5.  Deciding the Database Collections
+
+    Initially, use the following 7 MongoDB collections:
+
+         1. Users Collection
+             ----> To store user account and profile information.
+
+         2. Books Collection
+             ----> To store book listings created by users.
+
+         3. BorrowRequests Collection
+             ----> To store borrowing requests and their statuses.
+
+         4. Transactions Collection
+             ----> To track rental fees, security deposits and refunds.
+
+         5. Reviews Collection
+             ----> To store lender and borrower feedback.
+
+         6. Notifications Collection
+             ----> To store notifications for users.
+
+         7. Reports Collection
+             ----> To store missing-book, damage and other borrowing complaints.
+
+    5.1 Users Collection
+
+         - name
+         - email
+         - password
+         - phone
+         - profileImage
+         - emailVerified
+         - phoneVerified
+         - identityVerified
+         - createdAt
+         - updatedAt
+
+         NOTE:
+         - There is no lender/borrower role field.
+         - There is no Admin role field.
+         - Every registered account can lend and borrow.
+
+    5.2 Books Collection
+
+         - title
+         - author
+         - description
+         - category
+         - coverImage
+         - condition
+         - bookType
+         - rentalPrice
+         - depositAmount
+         - borrowingDays
+         - ownerId (Reference to Users Collection)
+         - availability
+         - createdAt
+         - updatedAt
+
+         bookType values:
+             - Rented
+             - Free with Deposit
+
+         availability values:
+             - Available
+             - Borrowed
+             - Unavailable
+
+         CONDITIONS:
+         - Rented: rentalPrice must be greater than 0.
+         - Free with Deposit: rentalPrice is 0 and depositAmount is required.
+         - For Rented books, a security deposit is optional.
+
+    5.3 BorrowRequests Collection
+
+         - bookId (Reference to Books Collection)
+         - lenderId (Reference to Users Collection)
+         - borrowerId (Reference to Users Collection)
+         - requestedDays
+         - status
+         - requestDate
+         - approvedDate
+         - rejectedDate
+         - createdAt
+         - updatedAt
+
+         status values:
+             - Pending
+             - Approved
+             - Rejected
+             - Cancelled
+             - Completed
+
+    5.4 Transactions Collection
+
+         - borrowingId
+         - payerId (Reference to Users Collection)
+         - receiverId (Reference to Users Collection)
+         - rentalFee
+         - depositAmount
+         - paymentStatus
+         - depositStatus
+         - paymentGatewayId
+         - refundAmount
+         - refundDate
+         - createdAt
+         - updatedAt
+
+         paymentStatus values:
+             - Pending
+             - Paid
+             - Failed
+
+         depositStatus values:
+             - Not Required
+             - Pending
+             - Held
+             - Refunded
+             - Disputed
+
+    5.5 Reviews Collection
+
+         - reviewerId (Reference to Users Collection)
+         - reviewedUserId (Reference to Users Collection)
+         - bookId (Reference to Books Collection)
+         - borrowingId
+         - rating
+         - comment
+         - createdAt
+         - updatedAt
+
+    5.6 Notifications Collection
+
+         - userId (Reference to Users Collection)
+         - title
+         - message
+         - notificationType
+         - isRead
+         - createdAt
+         - updatedAt
+
+    5.7 Reports Collection
+
+         - reportedBy (Reference to Users Collection)
+         - reportedUserId (Reference to Users Collection)
+         - bookId (Reference to Books Collection)
+         - borrowingId
+         - reportType
+         - description
+         - evidenceImages
+         - status
+         - adminRemarks
+         - createdAt
+         - updatedAt
+
+         status values:
+             - Pending
+             - Under Review
+             - Resolved
+             - Rejected
+
+         NOTE:
+         - Reports are submitted by users.
+         - The project has no Admin role or Admin dashboard.
+         - A report can be stored and made available for an agreed support/dispute process.
+         - Do not expose another user's private information or report data.
+
+    ADDITIONAL IMPLEMENTATION NOTE
+
+         The seven collections above follow the current project documentation.
+
+         When implementing the complete borrowing lifecycle, a separate Borrowings
+         collection may be introduced to store approved, active, overdue and completed
+         borrowing records. This is an additional implementation decision, not one of
+         the seven initially listed collections.
+
+         Raw government identity documents must never be stored in MongoDB.
+
+6.  Recommended Development Order
+
+    1.  Setup React, Node.js, Express.js and MongoDB.
+    2.  User Registration, Login and JWT Authentication.
+    3.  Email and Mobile OTP Verification.
+    4.  Add Book and My Books.
+    5.  Explore Books and Book Details.
+    6.  Borrowing Requests.
+    7.  Borrowing, Handover and Return Management.
+    8.  Rental Payments and Security Deposits.
+    9.  User Profile and Trust Score.
+    10. Notifications and Reviews.
+    11. Reports and Dispute Handling.
+    12. Testing and Deployment.
+
+FINAL PROJECT DECISIONS
+
+    Project Name       : Readhabitant
+    Tagline            : Where Readers Belong.
+    Project Type       : Book Lending and Borrowing Community
+    Technology         : MERN Stack
+    Application Roles  : One role only - User
+    User Capabilities  : Lender and Borrower
+    Book Types         : Rented, Free with Deposit
+    Authentication     : JWT
+    Password Hashing   : bcryptjs
+    Verification       : Email OTP and Mobile OTP
+    Extra Verification : Optional third-party Government ID verification for high-value books
+    Database           : MongoDB
+    Initial Collections: Users, Books, BorrowRequests, Transactions, Reviews,
+                         Notifications and Reports
+
+    There is NO Admin role, NO separate Lender role and NO separate Borrower role.
+
+    READHABITANT - WHERE READERS BELONG.

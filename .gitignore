@@ -1,0 +1,4 @@
+package-lock.json
+.env
+media/
+node_modules/
